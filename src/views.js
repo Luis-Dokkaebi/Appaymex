@@ -23,6 +23,17 @@
   const cartLine = (state, id) => state.cart.find((l) => l.id === id);
   const cartLines = (state) => state.cart.map((l) => ({ product: byId(l.id), qty: l.qty }));
   const isSaved = (state, id) => state.saved.includes(id);
+  const SHIELD_SCENARIOS = 2000;
+  const SHIELD_LOADING = 0.25;
+  const seedOf = (id) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+  /** Costo fijo con blindaje para un producto (Monte Carlo, semilla fija por producto). */
+  function shieldFor(p, unit) {
+    const R = root.PayMexRisk;
+    const { costs } = R.simulateLandedCost({ baseCost: unit, n: SHIELD_SCENARIOS, seed: seedOf(p.id) });
+    const s = R.summarize(costs, unit);
+    return { fixed: R.hedgedUnitCost(unit, s, SHIELD_LOADING), share: s.shareAbove, p95: s.p95 };
+  }
 
   function header(state) {
     const count = state.cart.length;
@@ -39,7 +50,7 @@
   }
 
   function logoMark() {
-    return `<svg viewBox="0 0 32 32" width="22" height="22"><path d="M9 6h10a7 7 0 0 1 0 14h-5v6H9z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M14 11h4.5a2 2 0 0 1 0 4H14z" fill="#fff"/></svg>`;
+    return '<img src="assets/paymex-btc-icon.svg" alt="" width="20" height="26" class="logo-img">';
   }
 
   function promo(p, now) {
@@ -115,6 +126,7 @@
         <p class="big-price">${money(unit)} <small>/pza puesta en México</small></p>
         <p class="muted">Precio de venta sugerido ${money(p.sale, 0)} · <b class="up">margen ${margin}%</b></p>
         ${p.bulk ? `<div class="bulk ${saved ? 'ok' : ''}"><b>−${p.bulk.pct}% en ${esc(p.category.toLowerCase())} desde ${p.bulk.minQty.toLocaleString('es-MX')} piezas</b><span>${saved ? `Aplicado: ahorras ${money(saved, 0)}` : 'Súbele a 1,000 y ahorras'}</span></div>` : ''}
+        ${shieldCard(p, unit)}
         <h4>Tendencia en redes</h4>
         <p class="muted">Pico estimado: <b>${esc(p.peak)}</b>. Más fuerte en ${esc(p.states)}.</p>
         <ul class="tags">${p.hashtags.map((h) => `<li><span>${esc(h)}</span><i class="soc tt">TikTok</i><i class="soc ig">IG</i><i class="soc fb">FB</i></li>`).join('')}</ul>
@@ -137,6 +149,15 @@
         <div class="stepper"><button data-step="-1" aria-label="Menos">${icon('minus', { size: 18 })}</button><output id="qty">${qty.toLocaleString('es-MX')}</output><button data-step="1" aria-label="Más">${icon('plus', { size: 18 })}</button></div>
         <button class="cta" data-action="add"><span>${inCart ? 'Actualizar' : 'Agregar'}</span><b>${money(L.lineTotal(p, qty), 0)}</b></button>
       </div>
+    </div>`;
+  }
+
+  function shieldCard(p, unit) {
+    const sh = shieldFor(p, unit);
+    return `<div class="shield-card">
+      <span class="shield-ico" aria-hidden="true">${logoMark()}</span>
+      <div><b>Con blindaje: ${money(sh.fixed)}/pza fijo</b><small class="prima">Incluye prima de ${money(sh.fixed - unit)}/pza</small>
+      <small>En ${Math.round(sh.share * 100)}% de ${SHIELD_SCENARIOS.toLocaleString('es-MX')} escenarios tu costo habría subido (peor 5%: ${money(sh.p95)}). Si sube el yuan o cambian aranceles, lo absorbemos nosotros.</small></div>
     </div>`;
   }
 
@@ -235,6 +256,7 @@
       <section class="panel summary">
         <p><span>Inversión</span><b>${money(total, 0)}</b></p>
         <p><span>Venta proyectada el 24 dic</span><b>${money(revenue, 0)}</b></p>
+        <p><span>Blindaje cambiario y geopolítico</span><b class="up">Incluido</b></p>
         <p class="profit"><span>Utilidad neta estimada</span><b>${money(profit, 0)} · ${L.netMarginPct(total, revenue)}%</b></p>
         <p class="fine">Faltan ${daysToSale(now)} días pa'l 24. Aéreo exprés incluido.</p>
         <button class="cta wide" data-action="checkout"><span>Pagar con Pay Mex Bank</span><b>${money(total, 0)}</b></button>

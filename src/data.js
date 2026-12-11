@@ -198,6 +198,7 @@
 
   const SLOGANS = [
     'Haz lana con Pay Mex.',
+    'Tú vendes las playeras. Pay Mex se come el riesgo.',
     'Construye tu casa y la de tus hijos y sus hijos con Créditos de Pay Mex de materiales.',
     'Crea el negocio de tus sueños con el banco digital más grande de México, Pay Mex.',
     'Con Pay Mex consigues productos bonitos, buenos y baratísimos desde China, Bangladesh y Vietnam pa\' vender el 24 de diciembre de 2026 con un margen de utilidad neta bien alto.',
@@ -214,9 +215,9 @@
 
   const STATS = [
     { value: '32', label: 'estados con radar de demanda' },
-    { value: '33', label: 'agentes especializados' },
+    { value: '33', label: 'agentes semánticos autoevolutivos' },
     { value: '3', label: 'países de abastecimiento: China, Bangladesh y Vietnam' },
-    { value: '2,000', label: 'escenarios por cotización' },
+    { value: '10,000', label: 'simulaciones Monte Carlo por cotización' },
   ];
 
   const PILLARS = [

@@ -8,11 +8,16 @@
   <meta name="theme-color" content="#07100d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="page">
+    <header class="topbar">
+      <a class="topbar-brand" href="#" aria-label="Paymex BTC, inicio"><span class="wordmark"><img src="assets/paymex-btc-icon.svg" alt="" width="28" height="36"><span>PAYMEX BTC</span></span></a>
+      <nav class="topbar-links" aria-label="Secciones"><a href="#blindaje">Blindaje</a><a href="#video">Video</a><a href="#pilares">Productos</a></nav>
+    </header>
     <section class="stage">
       <div class="phone-wrap">
         <div class="phone" aria-label="Demo de la app Pay Mex">
@@ -42,8 +47,56 @@
         <ul class="stats" id="stats"></ul>
         <div class="pitch-cta">
           <a class="btn-primary" href="#video">Mira la app en acción</a>
-          <a class="btn-ghost" href="#pilares">Pay Mex Bank · Credit · Import</a>
+          <a class="btn-ghost" href="#blindaje">Cómo te blindamos</a>
         </div>
+      </div>
+    </section>
+
+    <section class="blindaje" id="blindaje">
+      <p class="eyebrow-page">El núcleo del negocio</p>
+      <h2>Tú vendes las playeras. <span>Pay Mex se come el riesgo.</span></h2>
+      <p class="lead">Pay Mex es el escudo financiero y logístico del importador mexicano: funciona como una gran administradora de riesgos, pero especializada en el comercio México–China y en el sector textil. Si el negocio sale mal por algo que tú no controlas, la pérdida la absorbemos nosotros.</p>
+
+      <div class="shield-pillars">
+        <article><span class="num">01</span><h3>Ingeniería financiera</h3><p>Contratos y coberturas cambiarias a la medida. Si el yuan o el dólar se disparan, el costo de tus playeras se queda fijo.</p></article>
+        <article><span class="num">02</span><h3>Actuaría</h3><p>Matemática estadística pa' calcular qué tan probable es que un barco se retrase, que suban aranceles o que se devalúe el peso, y ponerle precio justo a ese riesgo.</p></article>
+        <article><span class="num">03</span><h3>Inteligencia artificial</h3><p>Monitorea millones de datos en tiempo real pa' adelantarse a los problemas antes de que toquen tu mercancía.</p></article>
+      </div>
+
+      <div class="mc">
+        <div class="mc-copy">
+          <p class="eyebrow-page">A · Simulación de Monte Carlo</p>
+          <h3>10,000 futuros en un par de segundos</h3>
+          <p>En lugar de adivinar, corremos miles de escenarios al azar: en ~2,000 hay guerra comercial, en ~5,000 el peso se fortalece y en ~3,000 faltan contenedores en China. Así sabemos qué tan probable es que pierdas lana y le ponemos precio a tu blindaje.</p>
+          <div class="mc-form">
+            <label>Costo hoy por playera (MXN)<input id="mc-cost" type="number" min="1" step="0.5" value="58" inputmode="decimal"></label>
+            <label>Piezas del pedido<input id="mc-qty" type="number" min="1" step="100" value="1000" inputmode="numeric"></label>
+            <button id="mc-run" class="btn-primary" type="button">Correr 10,000 simulaciones</button>
+          </div>
+          <p class="mc-note">Modelo ilustrativo que corre en tu navegador. El costo fijo = costo de hoy + pérdida esperada × 1.25 (prima actuarial).</p>
+        </div>
+        <div class="mc-out" id="mc-out" aria-live="polite"></div>
+      </div>
+
+      <div class="agents">
+        <div class="agents-copy">
+          <p class="eyebrow-page">B · Agentes autoevolutivos semánticos recursivos · Nivel 4</p>
+          <h3>Un ejército de 33 agentes que entienden el mundo</h3>
+          <ul class="agent-traits">
+            <li><b>Semánticos.</b> No solo leen palabras: entienden significado, tono y contexto de noticias, huelgas portuarias, discursos y decretos aduaneros en China y México.</li>
+            <li><b>Recursivos y autoevolutivos.</b> Si una predicción del tipo de cambio falla por 1%, analizan por qué y recalibran su lógica pa' no volver a fallar.</li>
+            <li><b>Geopolítica y divisas.</b> Vigilan aranceles entre EE. UU., China y México y el mercado cambiario pa' proteger tu inventario.</li>
+          </ul>
+        </div>
+        <div class="feed">
+          <p class="feed-head"><i></i> Bitácora en vivo <small>(simulada)</small></p>
+          <ul id="agent-feed"></ul>
+        </div>
+      </div>
+
+      <div class="monsters">
+        <article><small>Monstruo 1</small><h3>Volatilidad cambiaria</h3><p>El precio de tu producto no cambia aunque el peso se deprecie frente al yuan o al dólar.</p></article>
+        <article><small>Monstruo 2</small><h3>Riesgo geopolítico</h3><p>Si cierran una aduana o cambian las reglas entre China y México, la pérdida la absorbe Pay Mex, no tú.</p></article>
       </div>
     </section>
 
@@ -68,15 +121,18 @@
     </section>
 
     <footer class="foot">
-      <p><b>Pay Mex</b> · Demo conceptual. Montos, tasas y márgenes ilustrativos; créditos sujetos a aprobación. Shopify es marca de su respectivo titular.</p>
+      <span class="wordmark"><img src="assets/paymex-btc-icon.svg" alt="" width="28" height="36"><span>PAYMEX BTC</span></span>
+      <p>Demo conceptual. Montos, tasas, márgenes y simulaciones ilustrativos; créditos sujetos a aprobación. Un producto real de cobertura o seguro requiere autorización de la CNBV o la CNSF. Shopify es marca de su respectivo titular.</p>
     </footer>
   </main>
 
   <script src="src/logic.js"></script>
+  <script src="src/risk.js"></script>
   <script src="src/data.js"></script>
   <script src="src/icons.js"></script>
   <script src="src/art.js"></script>
   <script src="src/views.js"></script>
   <script src="src/app.js"></script>
+  <script src="src/blindaje.js"></script>
 </body>
 </html>
