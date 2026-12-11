@@ -1,0 +1,10 @@
+{
+  "name": "paymex-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pay Mex — demo web de la app (sin dependencias)",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}

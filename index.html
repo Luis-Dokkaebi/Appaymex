@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pay Mex — Haz lana con Pay Mex</title>
+  <meta name="description" content="Pay Mex: banco digital, créditos de materiales e importación desde China, Bangladesh y Vietnam pa' vender el 24 de diciembre.">
+  <meta name="theme-color" content="#07100d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="stage">
+      <div class="phone-wrap">
+        <div class="phone" aria-label="Demo de la app Pay Mex">
+          <span class="btn-side action"></span><span class="btn-side vol-up"></span><span class="btn-side vol-down"></span><span class="btn-side power"></span>
+          <div class="display">
+            <div class="status-bar">
+              <span id="clock">9:41</span>
+              <span class="island" aria-hidden="true"><i></i></span>
+              <span class="status-icons" aria-hidden="true">
+                <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/></svg>
+                <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".5"/></svg>
+              </span>
+            </div>
+            <div class="screen" id="screen" tabindex="-1"></div>
+            <nav class="nav" id="nav" aria-label="Navegación de la app"></nav>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            <span class="home-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitch">
+        <p class="eyebrow-page">Hecho en la CDMX pa' todo México</p>
+        <h1>Haz lana con <span>Pay Mex</span></h1>
+        <p class="slogan" id="slogan">Crea el negocio de tus sueños con el banco digital más grande de México, Pay Mex.</p>
+        <ul class="stats" id="stats"></ul>
+        <div class="pitch-cta">
+          <a class="btn-primary" href="#video">Mira la app en acción</a>
+          <a class="btn-ghost" href="#pilares">Pay Mex Bank · Credit · Import</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-block" id="video">
+      <div class="video-copy">
+        <p class="eyebrow-page">Video demo</p>
+        <h2>Así se mueve Pay Mex</h2>
+        <p>Radar de demanda en los 32 estados, cotización con 2,000 escenarios y el mejor momento pa' cerrar tu pedido antes del Año Nuevo Chino. Bonito, bueno y baratísimo, pa' vender el 24 de diciembre de 2026.</p>
+      </div>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="assets/paymex-demo-poster.jpg">
+          <source src="assets/paymex-demo.mp4" type="video/mp4">
+          Tu navegador no reproduce video. <a href="assets/paymex-demo.mp4">Descárgalo aquí</a>.
+        </video>
+      </div>
+    </section>
+
+    <section class="pillars-block" id="pilares">
+      <p class="eyebrow-page">Del changarro al imperio</p>
+      <h2>Crea un imperio nacional en Shopify con Pay Mex, Pay Mex Credit y Pay Mex Bank</h2>
+      <div class="pillars" id="pillars"></div>
+    </section>
+
+    <footer class="foot">
+      <p><b>Pay Mex</b> · Demo conceptual. Montos, tasas y márgenes ilustrativos; créditos sujetos a aprobación. Shopify es marca de su respectivo titular.</p>
+    </footer>
+  </main>
+
+  <script src="src/logic.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/icons.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/views.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
