@@ -35,6 +35,24 @@
     return { fixed: R.hedgedUnitCost(unit, s, SHIELD_LOADING), share: s.shareAbove, p95: s.p95 };
   }
 
+  /** Cotización con tipo de cambio y seguro para una línea (producto + piezas). */
+  function importQuote(p, qty) {
+    const unit = L.unitPrice(p, qty);
+    const sh = shieldFor(p, unit);
+    return root.PayMexFX.quoteImport({ unitMXN: unit, insuranceMXN: sh.fixed - unit, qty, origin: p.origin });
+  }
+
+  /** Totales del carrito: mercancía, seguro y total a pagar en pesos. */
+  function cartQuote(state) {
+    const quotes = cartLines(state).map((l) => importQuote(l.product, l.qty));
+    const merchandise = quotes.reduce((s, q) => s + q.merchandiseMXN, 0);
+    const insurance = quotes.reduce((s, q) => s + q.insuranceMXN, 0);
+    return { merchandise, insurance, total: merchandise + insurance };
+  }
+
+  const foreign = (amount, symbol) =>
+    `${symbol}${amount.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
   function header(state) {
     const count = state.cart.length;
     return `<header class="app-head">
@@ -126,6 +144,7 @@
         <p class="big-price">${money(unit)} <small>/pza puesta en México</small></p>
         <p class="muted">Precio de venta sugerido ${money(p.sale, 0)} · <b class="up">margen ${margin}%</b></p>
         ${p.bulk ? `<div class="bulk ${saved ? 'ok' : ''}"><b>−${p.bulk.pct}% en ${esc(p.category.toLowerCase())} desde ${p.bulk.minQty.toLocaleString('es-MX')} piezas</b><span>${saved ? `Aplicado: ahorras ${money(saved, 0)}` : 'Súbele a 1,000 y ahorras'}</span></div>` : ''}
+        ${fxCard(p, qty)}
         ${shieldCard(p, unit)}
         <h4>Tendencia en redes</h4>
         <p class="muted">Pico estimado: <b>${esc(p.peak)}</b>. Más fuerte en ${esc(p.states)}.</p>
@@ -147,9 +166,23 @@
       </section>
       <div class="buy-bar">
         <div class="stepper"><button data-step="-1" aria-label="Menos">${icon('minus', { size: 18 })}</button><output id="qty">${qty.toLocaleString('es-MX')}</output><button data-step="1" aria-label="Más">${icon('plus', { size: 18 })}</button></div>
-        <button class="cta" data-action="add"><span>${inCart ? 'Actualizar' : 'Agregar'}</span><b>${money(L.lineTotal(p, qty), 0)}</b></button>
+        <button class="cta" data-action="add"><span>${inCart ? 'Actualizar' : 'Agregar'}</span><b>${money(importQuote(p, qty).totalMXN, 0)}</b></button>
       </div>
     </div>`;
+  }
+
+  function fxCard(p, qty) {
+    const q = importQuote(p, qty);
+    const pct = (q.insurancePct * 100).toLocaleString('es-MX', { maximumFractionDigits: 1 });
+    return `<section class="fx-card" aria-label="Tipo de cambio y seguro">
+      <p class="fx-title">Calculamos el tipo de cambio de México a ${esc(p.origin)} y te cobramos un seguro</p>
+      <p><span>Tipo de cambio</span><b>1 ${q.currency} = ${money(q.rate)} MXN</b></p>
+      <p><span>Precio fábrica</span><b>${foreign(q.unitForeign, q.symbol)}/pza</b></p>
+      <p><span>Mercancía · ${qty.toLocaleString('es-MX')} pzs</span><b>${money(q.merchandiseMXN, 0)}</b></p>
+      <p><span>Seguro cambiario y geopolítico (${pct}%)</span><b>${money(q.insuranceMXN, 0)}</b></p>
+      <p class="fx-total"><span>Total con seguro</span><b>${money(q.totalMXN, 0)}</b></p>
+      <small>Pagas en pesos; nosotros le compramos ${esc(q.currencyName)}es a la fábrica. Tipo de cambio ilustrativo.</small>
+    </section>`;
   }
 
   function shieldCard(p, unit) {
@@ -244,7 +277,8 @@
     if (!lines.length) {
       return `${header(state)}<h1 class="title">Tu <em>carrito</em></h1><div class="empty"><b>Tu carrito está vacío</b><p>¿Qué vas a vender el 24? Échale un ojo a lo que se está moviendo.</p><button class="cta slim" data-tab="inicio"><span>Ver productos</span></button></div>`;
     }
-    const total = L.cartTotal(lines);
+    const q = cartQuote(state);
+    const total = q.total;
     const revenue = lines.reduce((s, l) => s + l.product.sale * l.qty, 0);
     const profit = revenue - total;
     const rows = lines.map(({ product: p, qty }) => `<li class="row">
@@ -254,9 +288,12 @@
     return `${header(state)}<h1 class="title">Tu <em>carrito</em></h1>
       <ul class="rows">${rows.join('')}</ul>
       <section class="panel summary">
-        <p><span>Inversión</span><b>${money(total, 0)}</b></p>
+        <p class="fx-title">Calculamos el tipo de cambio de México a China y te cobramos un seguro</p>
+        <p><span>Tipo de cambio</span><b>1 CNY = ${money(root.PayMexFX.RATES.CNY)} · 1 USD = ${money(root.PayMexFX.RATES.USD)}</b></p>
+        <p><span>Mercancía</span><b>${money(q.merchandise, 0)}</b></p>
+        <p><span>Seguro cambiario y geopolítico</span><b>${money(q.insurance, 0)}</b></p>
+        <p><span>Inversión total con seguro</span><b>${money(total, 0)}</b></p>
         <p><span>Venta proyectada el 24 dic</span><b>${money(revenue, 0)}</b></p>
-        <p><span>Blindaje cambiario y geopolítico</span><b class="up">Incluido</b></p>
         <p class="profit"><span>Utilidad neta estimada</span><b>${money(profit, 0)} · ${L.netMarginPct(total, revenue)}%</b></p>
         <p class="fine">Faltan ${daysToSale(now)} días pa'l 24. Aéreo exprés incluido.</p>
         <button class="cta wide" data-action="checkout"><span>Pagar con Pay Mex Bank</span><b>${money(total, 0)}</b></button>
@@ -277,6 +314,6 @@
   }
 
   root.PayMexViews = Object.freeze({
-    home, detail, trends, credits, saved, cart, nav, byId, qtyLimits, cartLine, esc,
+    home, detail, trends, credits, saved, cart, nav, byId, qtyLimits, cartLine, cartQuote, esc,
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

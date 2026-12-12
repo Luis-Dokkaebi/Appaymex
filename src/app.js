@@ -108,7 +108,7 @@
   }
 
   function checkout() {
-    const total = L.cartTotal(state.cart.map((l) => ({ product: V.byId(l.id), qty: l.qty })));
+    const total = V.cartQuote(state).total;
     toast(`¡Pedido confirmado por ${L.formatMXN(total, { decimals: 0 })}! Llega antes del 24, jefe (demo)`);
     setState({ cart: [], tab: 'inicio' });
   }
