@@ -2,7 +2,8 @@
  * Pay Mex — "Ver como cliente": diálogo con los tres tipos de cliente, el
  * diagnóstico del importador/exportador, el modelo SURA + Medallion, la
  * calculadora de la tarjeta del UNO y los 33 agentes.
- * Usa PayMexClientes, PayMexHedge, PayMexFX, PayMexLogic y PayMexViews.
+ * Usa PayMexClientes, PayMexHedge, PayMexFX, PayMexLogic, PayMexViews y
+ * PayMexOrquestaView (pestaña azul).
  */
 (function (root) {
   'use strict';
@@ -11,6 +12,7 @@
   const H = root.PayMexHedge;
   const L = root.PayMexLogic;
   const V = root.PayMexViews;
+  const OV = root.PayMexOrquestaView;
 
   const QUINCENAS = 4;
   const PLAZOS = [30, 60, 90];
@@ -144,7 +146,9 @@
   };
 
   function tabs(active) {
-    return C.PROFILES.map((p) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="cl-panel" aria-selected="${p.id === active}" data-cliente="${p.id}">${esc(p.tab)}</button>`).join('');
+    const profileTabs = C.PROFILES.map((p) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="cl-panel" aria-selected="${p.id === active}" data-cliente="${p.id}">${esc(p.tab)}</button>`);
+    const blueTab = `<button type="button" role="tab" class="cl-tab-blue" id="tab-${OV.ID}" aria-controls="cl-panel" aria-selected="${OV.ID === active}" data-cliente="${OV.ID}">${esc(OV.TAB)}</button>`;
+    return [...profileTabs, blueTab].join('');
   }
 
   function readUno(form) {
@@ -174,12 +178,19 @@
   }
 
   function show(dialog, id) {
+    const panel = dialog.querySelector('#cl-panel');
+    panel.scrollTop = 0;
+    if (id === OV.ID) {
+      dialog.querySelector('[role="tablist"]').innerHTML = tabs(OV.ID);
+      panel.setAttribute('aria-labelledby', `tab-${OV.ID}`);
+      panel.innerHTML = OV.render();
+      OV.wire(panel);
+      return;
+    }
     const profile = C.PROFILES.find((p) => p.id === id) || C.PROFILES[0];
     dialog.querySelector('[role="tablist"]').innerHTML = tabs(profile.id);
-    const panel = dialog.querySelector('#cl-panel');
     panel.setAttribute('aria-labelledby', `tab-${profile.id}`);
     panel.innerHTML = PANELS[profile.id](profile);
-    panel.scrollTop = 0;
     const form = panel.querySelector('#uno-form');
     if (form) {
       form.addEventListener('input', renderUno);
@@ -190,12 +201,15 @@
 
   const dialog = document.getElementById('clientes');
   const openBtn = document.getElementById('ver-cliente');
+  const orquestarBtn = document.getElementById('orquestar-agentes');
   if (!dialog || !openBtn) return;
 
-  openBtn.addEventListener('click', () => {
-    show(dialog, C.PROFILES[0].id);
+  const open = (id) => {
+    show(dialog, id);
     dialog.showModal();
-  });
+  };
+  openBtn.addEventListener('click', () => open(C.PROFILES[0].id));
+  if (orquestarBtn) orquestarBtn.addEventListener('click', () => open(OV.ID));
   dialog.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-cliente]');
     if (tab) show(dialog, tab.dataset.cliente);
