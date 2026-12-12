@@ -46,6 +46,7 @@
         <p class="slogan" id="slogan">Crea el negocio de tus sueños con el banco digital más grande de México, Pay Mex.</p>
         <ul class="stats" id="stats"></ul>
         <div class="pitch-cta">
+          <button class="btn-primary btn-cliente" id="ver-cliente" type="button" aria-haspopup="dialog">Ver como cliente</button>
           <a class="btn-primary" href="#video">Mira la app en acción</a>
           <a class="btn-ghost" href="#blindaje">Cómo te blindamos</a>
         </div>
@@ -126,14 +127,27 @@
     </footer>
   </main>
 
+  <dialog class="clientes" id="clientes" aria-labelledby="clientes-title">
+    <header class="cl-head">
+      <div><p class="cl-eyebrow">Ver como cliente</p><h2 id="clientes-title">¿Quién usa Pay Mex?</h2></div>
+      <button class="cl-close" type="button" data-close aria-label="Cerrar">×</button>
+    </header>
+    <nav class="cl-tabs" role="tablist" aria-label="Tipos de cliente"></nav>
+    <div class="cl-panel" id="cl-panel" role="tabpanel" tabindex="0"></div>
+    <p class="cl-fine">Demo conceptual. Montos, tipos de cambio y probabilidades ilustrativos. Un seguro cambiario real requiere autorización de la CNSF/CNBV.</p>
+  </dialog>
+
   <script src="src/logic.js"></script>
   <script src="src/risk.js"></script>
   <script src="src/fx.js"></script>
+  <script src="src/hedge.js"></script>
+  <script src="src/clientes-data.js"></script>
   <script src="src/data.js"></script>
   <script src="src/icons.js"></script>
   <script src="src/art.js"></script>
   <script src="src/views.js"></script>
   <script src="src/app.js"></script>
   <script src="src/blindaje.js"></script>
+  <script src="src/clientes.js"></script>
 </body>
 </html>

@@ -314,6 +314,6 @@
   }
 
   root.PayMexViews = Object.freeze({
-    home, detail, trends, credits, saved, cart, nav, byId, qtyLimits, cartLine, cartQuote, esc,
+    home, detail, trends, credits, saved, cart, nav, byId, qtyLimits, cartLine, cartQuote, importQuote, esc,
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
